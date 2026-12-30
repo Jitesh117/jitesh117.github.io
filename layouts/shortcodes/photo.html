@@ -5,10 +5,18 @@
 {{- $src := .Get "src" -}}
 {{- $caption := .Get "caption" | default "" -}}
 {{- $alt := .Get "alt" | default $caption -}}
-{{- $inGroup := and .Parent (eq .Parent.Name "photos") -}}
-{{- $style := cond $inGroup "" (.Get "style" | default "clean") -}}
+{{- /* Explicit bools/strings here: older Hugo (CI runs 0.123) has no .Parent.Name and is
+       strict about cond's first argument being a bool. */ -}}
+{{- $inGroup := false -}}
+{{- $groupLayout := "" -}}
+{{- with .Parent -}}
+  {{- $inGroup = true -}}
+  {{- $groupLayout = .Get "layout" | default "mosaic" -}}
+{{- end -}}
+{{- $style := .Get "style" | default "clean" -}}
+{{- if $inGroup }}{{ $style = "" }}{{ end -}}
 {{- $img := partial "img_src.html" (dict "src" $src "w" 1400) -}}
-{{- if or (eq $style "polaroid") (and $inGroup (eq (.Parent.Get "layout") "polaroid")) -}}
+{{- if or (eq $style "polaroid") (eq $groupLayout "polaroid") -}}
   {{- if not (.Page.Store.Get "photoFont") -}}{{- .Page.Store.Set "photoFont" true -}}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap">
   {{- end -}}
