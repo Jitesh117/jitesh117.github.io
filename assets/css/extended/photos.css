@@ -1,0 +1,248 @@
+/* {{< photo >}} and {{< photos >}} shortcodes */
+
+.post-content .photo {
+  margin: 2rem 0;
+}
+.post-content .photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+}
+.photo__open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.photo__open:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.post-content .photo figcaption {
+  margin: 10px 0 0;
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: normal;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* clean: soft card */
+.photo--clean .photo__open {
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px -8px rgb(0 0 0 / 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.photo--clean .photo__open:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.08), 0 14px 32px -10px rgb(0 0 0 / 0.25);
+}
+
+/* wide: breaks out of the text column */
+.post-content .photo--wide {
+  width: min(960px, 100vw - 32px);
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+/* polaroid: printed photo with a handwritten caption */
+.post-content .photo--polaroid,
+.photos--polaroid .photo {
+  background: #fff;
+  padding: 12px 12px 0;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 12px 28px -12px rgb(0 0 0 / 0.35);
+}
+.post-content .photo--polaroid {
+  width: min(440px, 100%);
+  margin-inline: auto;
+  rotate: -1.5deg;
+}
+.photo--polaroid .photo__open,
+.photos--polaroid .photo__open {
+  border-radius: 1px;
+}
+.post-content .photo--polaroid figcaption,
+.post-content .photos--polaroid .photo figcaption {
+  margin: 0;
+  padding: 10px 4px 14px;
+  font: 500 22px/1.15 Caveat, "Segoe Print", "Bradley Hand", cursive;
+  color: #333;
+}
+.post-content .photo--polaroid:not(:has(figcaption)) {
+  padding-bottom: 36px;
+}
+
+/* groups */
+.post-content .photos {
+  margin: 2rem 0;
+}
+.photos__grid {
+  display: grid;
+  gap: 10px;
+}
+.post-content .photos .photo {
+  margin: 0;
+}
+.post-content .photos__caption {
+  margin: 10px 0 0;
+  color: var(--secondary);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* row: equal columns, cropped to the same height */
+.photos--row .photos__grid {
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+}
+.photos--row .photo img,
+.photos--mosaic .photo img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.photos--row .photo__open,
+.photos--mosaic .photo__open {
+  border-radius: 10px;
+}
+
+/* mosaic: first photo big, the rest stacked next to it */
+.photos--mosaic .photos__grid {
+  grid-template-columns: 2fr 1fr;
+}
+.photos--mosaic .photo:first-child {
+  grid-row: span calc(var(--n) - 1);
+}
+.photos--mosaic .photo:first-child .photo__open,
+.photos--mosaic .photo:first-child img {
+  height: 100%;
+}
+.photos--mosaic .photo:first-child img {
+  aspect-ratio: auto;
+}
+.post-content .photos--mosaic .photo figcaption,
+.post-content .photos--row .photo figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  margin: 0;
+  padding: 24px 10px 8px;
+  text-align: left;
+  color: #fff;
+  font-size: 13px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.65));
+  border-radius: 0 0 10px 10px;
+  pointer-events: none;
+}
+.photos--mosaic .photo,
+.photos--row .photo {
+  position: relative;
+}
+
+/* scroll: swipeable strip that peeks at the next photo */
+.post-content .photos--scroll {
+  width: min(960px, 100vw - 32px);
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+.photos--scroll .photos__grid {
+  grid-auto-flow: column;
+  grid-auto-columns: min(78%, 520px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+  gap: 14px;
+}
+.photos--scroll .photo {
+  scroll-snap-align: center;
+}
+.photos--scroll .photo img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* polaroid group: a little pile of prints */
+.photos--polaroid .photos__grid {
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 0;
+  padding: 12px 8px 4px;
+}
+.photos--polaroid .photo:nth-child(odd) { rotate: -3deg; }
+.photos--polaroid .photo:nth-child(even) { rotate: 2.5deg; translate: 0 14px; }
+.photos--polaroid .photo:nth-child(n + 2) { margin-left: -14px; }
+.photos--polaroid .photo { transition: rotate 0.2s ease, scale 0.2s ease; }
+.photos--polaroid .photo:hover { rotate: 0deg; scale: 1.04; z-index: 1; }
+.photos--polaroid .photo img { aspect-ratio: 1; object-fit: cover; }
+.post-content .photos--polaroid .photo figcaption { font-size: 19px; }
+
+@media (max-width: 600px) {
+  .photos--mosaic .photos__grid { grid-template-columns: 1fr 1fr; }
+  .photos--mosaic .photo:first-child { grid-column: 1 / -1; grid-row: auto; }
+  .photos--mosaic .photo:first-child img { aspect-ratio: 4 / 3; }
+  .photos--polaroid .photos__grid { grid-template-columns: 1fr; gap: 18px; padding: 0 24px; }
+  .photos--polaroid .photo:nth-child(n + 2) { margin-left: 0; }
+  .photos--polaroid .photo:nth-child(even) { translate: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo--clean .photo__open, .photos--polaroid .photo { transition: none; }
+}
+
+/* lightbox */
+.photo-lightbox {
+  max-width: min(1200px, 94vw);
+  max-height: 94vh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.photo-lightbox::backdrop {
+  background: rgb(0 0 0 / 0.85);
+  backdrop-filter: blur(4px);
+}
+.photo-lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 84vh;
+  margin: auto;
+  border-radius: 8px;
+}
+.photo-lightbox__caption {
+  margin: 12px 0 0;
+  color: #ddd;
+  text-align: center;
+  font-size: 15px;
+}
+.photo-lightbox__caption:empty { display: none; }
+.photo-lightbox__close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #444;
+  background: #1d1e20;
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* alternate the tilt so a post full of polaroids doesn't look copy-pasted */
+.post-content .photo--polaroid:nth-of-type(even),
+.post-content li:nth-child(even) .photo--polaroid {
+  rotate: 1.5deg;
+}
+
+/* center embedded tweets (the rendered widget and the plain blockquote before it loads) */
+.post-content .twitter-tweet,
+.post-content .twitter-tweet-rendered {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}

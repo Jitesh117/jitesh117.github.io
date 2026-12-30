@@ -1,0 +1,44 @@
+{{- /* A single photo with an optional caption. Usage:
+     {{< photo src="/images/foo.jpg" caption="Some caption" >}}
+     {{< photo src="/images/foo.jpg" caption="..." style="polaroid" >}}   styles: clean (default), polaroid, wide
+   Inside {{< photos >}} the group decides the layout, so style is ignored there. */ -}}
+{{- $src := .Get "src" -}}
+{{- $caption := .Get "caption" | default "" -}}
+{{- $alt := .Get "alt" | default $caption -}}
+{{- $inGroup := and .Parent (eq .Parent.Name "photos") -}}
+{{- $style := cond $inGroup "" (.Get "style" | default "clean") -}}
+{{- $img := partial "img_src.html" (dict "src" $src "w" 1400) -}}
+{{- if or (eq $style "polaroid") (and $inGroup (eq (.Parent.Get "layout") "polaroid")) -}}
+  {{- if not (.Page.Store.Get "photoFont") -}}{{- .Page.Store.Set "photoFont" true -}}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap">
+  {{- end -}}
+{{- end }}
+<figure class="photo{{ with $style }} photo--{{ . }}{{ end }}">
+  <button type="button" class="photo__open" aria-label="Open photo{{ with $caption }}: {{ . }}{{ end }}">
+    <img src="{{ $img.src | safeURL }}" alt="{{ $alt }}" loading="lazy" decoding="async"
+      {{- with $img.w }} width="{{ . }}" height="{{ $img.h }}"{{ end }}>
+  </button>
+  {{- with $caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>
+{{- if not (.Page.Store.Get "photoLightbox") -}}{{- .Page.Store.Set "photoLightbox" true }}
+<dialog class="photo-lightbox" aria-label="Photo">
+  <form method="dialog"><button class="photo-lightbox__close" aria-label="Close">×</button></form>
+  <img alt="">
+  <p class="photo-lightbox__caption"></p>
+</dialog>
+<script>
+(() => {
+  const box = document.querySelector(".photo-lightbox");
+  const img = box.querySelector("img"), cap = box.querySelector(".photo-lightbox__caption");
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".photo__open");
+    if (btn) {
+      const src = btn.querySelector("img"), fc = btn.parentElement.querySelector("figcaption");
+      img.src = src.currentSrc || src.src; img.alt = src.alt;
+      cap.textContent = fc ? fc.textContent : "";
+      box.showModal();
+    } else if (e.target === box) box.close();
+  });
+})();
+</script>
+{{- end -}}

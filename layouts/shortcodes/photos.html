@@ -1,0 +1,11 @@
+{{- /* A group of {{< photo >}}s. Usage:
+     {{< photos layout="mosaic" caption="Optional caption for the whole group" >}}
+       {{< photo src="/images/a.jpg" caption="..." >}}
+       {{< photo src="/images/b.jpg" caption="..." >}}
+     {{< /photos >}}
+   layouts: mosaic (default, first photo big), row, scroll, polaroid */ -}}
+{{- $layout := .Get "layout" | default "mosaic" -}}
+<div class="photos photos--{{ $layout }}" style="--n: {{ len (findRE `<figure class="photo` .Inner) }}">
+  <div class="photos__grid">{{ .Inner }}</div>
+  {{- with .Get "caption" }}<p class="photos__caption">{{ . | markdownify }}</p>{{ end }}
+</div>
