@@ -111,7 +111,7 @@ This year was really really good for me in terms of progress. I achieved a LOT o
 
 5. Made a lot of wonderful friends, at work and in general.
 
-## Reading books again (and finally having a shelf for them)
+## Reading books again
 
 In the second half of the year, I started reading books again, and now I finally have a shelf to store them :)
 
