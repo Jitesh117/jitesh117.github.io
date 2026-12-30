@@ -48,7 +48,7 @@ And the response was sooo out of the world for me. I got a ton of interviews bec
 
 I was giving at least 3 interviews every single week, a lot of them at really good companies. I got to the final round for the majority of them, but something or the other didn't click, either for me or for the recruiter.
 
-One interview in particular was something else. A person approached me on LinkedIn saying they found my profile interesting, so we scheduled an interview. The first question they asked was my current salary. I was like okay. Then they asked my previous org's salary too. Then they grilled me on my resume for a good 40 minutes, and after all that, in the end they said they won't be moving forward because they're looking for someone with 2+ years of experience in Go, and I was working in Elixir at my workplace. But they could hire me as an intern though 💀 Like genuinely, why ask about my salary first then?
+One interview in particular was something else. A person approached me on LinkedIn saying they found my profile interesting, so we scheduled an interview. The first question they asked was my current salary. I was like okay. Then they asked my previous org's salary too. Then they grilled me on my resume for a good 40 minutes, and after all that, in the end they said they won't be moving forward because they're looking for someone with 2+ years of experience in Go, and I was working in Elixir at my workplace. But they could hire me as an intern though 😭 Like genuinely, why ask about my salary first then?
 
 While all of that was going on, [Juned](https://x.com/hijunedkhatri), who had seen the tweet, sent me the job posting for [Consuma](https://consuma.ai) on his hiring platform [ClanX](https://clanx.ai) himself, so I applied. [Biraj](https://x.com/biraj21_) also helped me get an intro to the founder, which was very kind of him. The interview process was really a breath of fresh air for me. They didn't care at all about the standard DSA rounds and the likes. An intro call with the founder's office team, then tech discussions with their engineers, an assignment and a discussion over my approach, and then the founder interview. That's it. It was so seamless, I really enjoyed the process.
 
@@ -70,7 +70,7 @@ But my colleagues were so supportive. They never made me feel guilty for taking 
 
 The first couple of months mostly went into fixing whatever was broken, which honestly is how I ended up learning how everything fits together. But I started picking up pace from September, and boy was it a joyride after that. I worked on a lot of important stuff. Without getting too technical, here's the gist of it:
 
-- Cleaned up a huge pile of old data that nobody was ever going to look at again, which brought our database bill down by a good chunk. This one scared me the most, deleting stuff in production is no joke 😭
+- Cleaned up a huge pile of old data that nobody was ever going to look at again, which brought our database bill down by a good chunk. This was kinda scary ngl, deleting stuff in production is no joke 😭
 - Made our dashboards load and refresh a lot faster.
 - Rebuilt the system that gets new data onto the dashboards, so new stuff now shows up in about a minute instead of the 15-25 minutes it used to take. Pretty wild, right?
 
