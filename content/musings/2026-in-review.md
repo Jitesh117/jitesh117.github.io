@@ -80,7 +80,7 @@ Oh and our team got the "coming in clutch" award at our all hands, basically for
 
 {{< photo src="/images/2026_consuma_clutch_award.jpg" caption="coming in clutch" alt="Holding up the coming in clutch award with my colleagues at the all hands" style="polaroid" >}}
 
-## Life outside work (yes, there was some)
+## Life outside work
 
 Work was one part of the year. Although yes, a major part of it, it wasn't all of it.
 
